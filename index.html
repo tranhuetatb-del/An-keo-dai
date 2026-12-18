@@ -46,11 +46,13 @@ h1{font-family:Cambria,"Times New Roman","Noto Serif",serif;font-weight:400;font
 .tip b{display:block;margin-bottom:2px}
 .tw{overflow-x:auto}
 table.sum{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
-table.sum{border:1.5px solid #9aa5b1}
-table.sum th,table.sum td{border:1px solid #d5dbe2}
+table.sum{border:2px solid #3c4652 !important}
+table.sum th,table.sum td{border:1px solid #9aa5b1}
 table.sum thead th{background:#f3f5f8;text-align:center;color:#3c4652}
 table.sum th.g{border-bottom:1px solid #b8c1cc;font-size:13px;color:var(--fg)}
-table.sum .gs,table.sum th.gs{border-left:2px solid #9aa5b1}
+table.sum .gs,table.sum th.gs{border-left:2px solid #3c4652}
+table.sum tr.tot td{border-top:2px solid #3c4652}
+.tw{padding:1px}
 table.sum th{font-size:12px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:bottom}
 table.sum td{padding:8px;border-bottom:1px solid var(--line);text-align:right}
 table.sum th:first-child,table.sum td:first-child{text-align:left}
@@ -227,8 +229,7 @@ const SNAPSHOT = {"asof": "18/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
       if(!on)continue;
       const name=/^Khu vực \d$/.test(c[0])?c[0]:c[0]==='Tổng cộng'?'Toàn tỉnh':null;
       if(!name)continue;
-      if(c.slice(1,11).some(v=>v===''&&false))continue;
-      const o={};SUMCOLS.forEach((k,i)=>o[k]=i?(c[i]||''):name);out.push(o);
+            const o={};SUMCOLS.forEach((k,i)=>o[k]=i?(c[i]||''):name);out.push(o);
     }
     if(out.length!==9||!out.find(o=>o.don_vi==='Toàn tỉnh'))throw new Error('cấu trúc sheet Toàn tỉnh thay đổi');
     return out;
