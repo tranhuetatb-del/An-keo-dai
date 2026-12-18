@@ -41,6 +41,7 @@ h1{font-family:Cambria,"Times New Roman","Noto Serif",serif;font-weight:400;font
 .hbars .bar span{display:block;height:100%}
 .hbars .val{font-size:13px;font-variant-numeric:tabular-nums}
 .hbars .row.prov .lab,.hbars .row.prov .val{color:var(--fg);font-weight:700}
+#tlbars .row.prov{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px;height:42px}
 .tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:8px;padding:8px 10px;font-size:12px;display:none;z-index:10;min-width:170px}
 .tip b{display:block;margin-bottom:2px}
 .tw{overflow-x:auto}
@@ -188,7 +189,7 @@ const DATA = {"asof": "18/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "keo_
     $('kvbars').append(row);});
 
   // Rate bars
-  sum.map(r=>({n:r.don_vi,tl:parseFloat(String(r.ck_ty_le).replace('%','').replace(',','.')),r})).filter(o=>!isNaN(o.tl)).sort((a,b)=>b.tl-a.tl).forEach(o=>{
+  sum.map(r=>({n:r.don_vi,tl:parseFloat(String(r.ck_ty_le).replace('%','').replace(',','.')),r})).filter(o=>!isNaN(o.tl)).sort((a,b)=>(b.n==='Toàn tỉnh')-(a.n==='Toàn tỉnh')||b.tl-a.tl).forEach(o=>{
     const prov=o.n==='Toàn tỉnh';const bar=el('div',{className:'bar'});const sp=el('span');sp.style.width=o.tl+'%';
     sp.style.background=prov?'var(--blue)':o.tl>=75?'var(--ok)':o.tl>=50?'var(--warn)':'var(--bad)';bar.append(sp);
     const row=el('div',{className:'row'+(prov?' prov':'')},el('div',{className:'lab',textContent:o.n}),bar,el('div',{className:'val',textContent:o.r.ck_ty_le}));
