@@ -92,7 +92,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
   <section class="tiles" id="tiles"></section>
 
   <section class="card">
-    <h2>Cơ cấu số vụ toàn tỉnh theo tình trạng giải quyết</h2>
+    <h2>Cơ cấu số vụ toàn tỉnh theo kết quả thực hiện cam kết</h2>
     <div class="stack" id="stack"></div>
     <div class="slist" id="slist"></div>
     <p class="note" style="margin-top:12px">"Sắp đến hạn": hạn cam kết còn từ 15 ngày trở xuống. "Còn hạn": cam kết giải quyết sau ngày 15/12/2026, chưa đến hạn.</p>
@@ -100,7 +100,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
 
   <div class="grid2">
     <section class="card">
-      <h2>Tình trạng giải quyết theo khu vực</h2>
+      <h2>Kết quả thực hiện cam kết theo khu vực</h2>
       <div class="legend" id="legend"></div>
       <div class="hbars" id="kvbars"></div>
     </section>
@@ -126,12 +126,12 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <h2>Danh sách vụ án</h2>
     <div class="filters">
       <select id="fkv" aria-label="Khu vực"><option value="">Tất cả khu vực</option></select>
-      <select id="ftt" aria-label="Tình trạng"><option value="">Tất cả tình trạng</option><option>Quá hạn</option><option>Sắp đến hạn</option><option>Còn hạn</option><option>Chưa cam kết</option><option>Đã xong</option></select>
+      <select id="ftt" aria-label="Thực hiện cam kết"><option value="">Thực hiện cam kết: tất cả</option><option>Quá hạn</option><option>Sắp đến hạn</option><option>Còn hạn</option><option>Chưa cam kết</option><option>Đã xong</option></select>
       <input id="fq" type="search" placeholder="Tìm theo đương sự, Thẩm phán, số thụ lý…" aria-label="Tìm kiếm">
     </div>
     <div class="count">Đang hiển thị <b id="cnt"></b> vụ</div>
     <div class="cases"><table>
-      <thead><tr><th>KV</th><th>Thẩm phán</th><th>Vụ án (đương sự, quan hệ tranh chấp)</th><th>Thụ lý</th><th>Loại</th><th>Hạn cam kết</th><th>Tình trạng</th><th>Kết quả</th><th>Ghi chú</th></tr></thead>
+      <thead><tr><th>KV</th><th>Thẩm phán</th><th>Vụ án (đương sự, quan hệ tranh chấp)</th><th>Thụ lý</th><th>Loại</th><th>Hạn cam kết</th><th>Thực hiện cam kết</th><th>Kết quả</th><th>Ghi chú</th></tr></thead>
       <tbody id="cbody"></tbody>
     </table></div>
   </section>
