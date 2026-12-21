@@ -97,6 +97,59 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
 .moc #m1 .row.prov{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px;height:30px}
 #kvbars .row{grid-template-columns:80px 1fr 96px}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:12px}.hero .big{font-size:64px}}
+table.sum{table-layout:fixed;min-width:980px}
+table.sum th,table.sum td{text-align:center}
+table.sum th:first-child,table.sum td:first-child{text-align:left;width:108px;padding-left:12px}
+table.sum thead th{vertical-align:middle;line-height:1.3}
+table.sum th.gT{background:#e9edf3;color:#1c2330}
+table.sum th.gX{background:#dff1e4;color:#137333}
+table.sum th.gC{background:#fbe3e1;color:#b3261e}
+table.sum th.kT{color:#1c2330}
+table.sum th.kX{color:#137333}
+table.sum th.kC{color:#b3261e}
+table.sum th.sb{box-shadow:inset 0 -3px 0 var(--sc)}
+table.sum td{font-size:14px}
+table.sum td.kT{font-weight:700;color:#1c2330;background:#f3f5f9;font-size:16px}
+table.sum td.kX{font-weight:700;color:#137333;background:#f0f8f2;font-size:16px}
+table.sum td.kC{font-weight:700;color:#b3261e;background:#fdf0ef;font-size:16px}
+table.sum td.z{color:#b8c0ca}
+table.sum tbody tr:hover td{filter:brightness(.97)}
+table.sum tr.tot td{background:#eef1f5;font-size:15px}
+table.sum tr.tot td.kT{background:#e3e8ef;font-size:18px}
+table.sum tr.tot td.kX{background:#d9efe0;font-size:18px}
+table.sum tr.tot td.kC{background:#f9dcd9;font-size:18px}
+
+/* Bảng tổng hợp: tông nâu cà phê, điểm nhấn Giáng sinh */
+.xmas{--cf:#5b3a29;--cf2:#7b5139;--cream:#fbf5ec;--tan:#efe2cf;--pine:#1f6b45;--berry:#a8262c;--gold:#c9a24a;
+  position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf3 0%,var(--cream) 100%);border:1px solid #e3d3bd;padding-top:22px;
+  background-image:radial-gradient(circle at 8% 14%,rgba(201,162,74,.10) 0 2px,transparent 3px),radial-gradient(circle at 92% 10%,rgba(201,162,74,.12) 0 2px,transparent 3px),radial-gradient(circle at 70% 96%,rgba(201,162,74,.10) 0 2px,transparent 3px),linear-gradient(180deg,#fffaf3 0%,var(--cream) 100%)}
+.xmas::before{content:"❄";position:absolute;color:var(--gold);opacity:.18;font-size:64px;line-height:1;pointer-events:none}
+.xmas::before{top:20px;right:22px}
+.xmas h2{font-family:Cambria,"Times New Roman","Noto Serif",serif;font-weight:700;font-size:23px;color:var(--cf);text-align:center;margin:0 0 14px;letter-spacing:.01em}
+.xmas h2 .orn{color:var(--gold);font-size:16px;vertical-align:3px}
+ .xmas table.sum{border:2px solid var(--cf) !important;background:#fffdf9;box-shadow:0 4px 16px rgba(91,58,41,.12);border-radius:2px}
+.xmas table.sum th,.xmas table.sum td{border:1px solid #d8c4ab}
+.xmas table.sum .gs,.xmas table.sum th.gs{border-left:2px solid var(--cf)}
+.xmas table.sum thead th{background:var(--tan);color:var(--cf)}
+.xmas table.sum thead tr:first-child th:first-child{background:linear-gradient(180deg,var(--cf2),var(--cf));color:#fff7ea;font-size:13px}
+.xmas table.sum th.gT{background:linear-gradient(180deg,var(--cf2),var(--cf));color:#fff7ea;font-size:14px}
+.xmas table.sum th.gX{background:linear-gradient(180deg,#2a7d55,var(--pine));color:#f4fff8;font-size:14px}
+.xmas table.sum th.gC{background:linear-gradient(180deg,#bd3238,var(--berry));color:#fff4f2;font-size:14px}
+.xmas table.sum th.g{border-bottom:2px solid var(--gold)}
+.xmas table.sum th.kT{color:var(--cf)}.xmas table.sum th.kX{color:var(--pine)}.xmas table.sum th.kC{color:var(--berry)}
+.xmas table.sum tbody tr:nth-child(even) td{background:#fbf4ea}
+.xmas table.sum td{color:#3b2a20}
+.xmas table.sum td:first-child{font-weight:600;color:var(--cf)}
+.xmas table.sum td.kT{color:var(--cf);background:#f3e7d6 !important}
+.xmas table.sum td.kX{color:var(--pine);background:#e8f3ea !important}
+.xmas table.sum td.kC{color:var(--berry);background:#f9e6e2 !important}
+.xmas table.sum td.z{color:#cdbba6}
+.xmas table.sum tr.tot td{background:linear-gradient(180deg,#f7ecd6,#efdcb9) !important;border-top:3px double var(--gold);color:var(--cf)}
+.xmas table.sum tr.tot td:first-child::before{content:"★ ";color:var(--gold)}
+.xmas table.sum tr.tot td.kT{background:linear-gradient(180deg,#ead6b8,#dfc59c) !important}
+.xmas table.sum tr.tot td.kX{background:linear-gradient(180deg,#d6ecdc,#c3e2cc) !important;color:var(--pine)}
+.xmas table.sum tr.tot td.kC{background:linear-gradient(180deg,#f6d8d3,#efc3bc) !important;color:var(--berry)}
+.xmas .tw{padding:2px}
 </style>
 </head>
 <body>
@@ -126,12 +179,12 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <div class="hbars" id="kvbars"></div>
   </section>
 
-  <section class="card">
-    <h2>Bảng tổng hợp tiến độ theo đơn vị</h2>
+  <section class="card xmas">
+    <h2><span class="orn" aria-hidden="true">✦</span> Bảng tổng hợp tiến độ theo đơn vị <span class="orn" aria-hidden="true">✦</span></h2>
     <div class="tw"><table class="sum">
       <thead>
-        <tr><th rowspan="2">Đơn vị</th><th colspan="3" class="g gs">Tổng số vụ phải giải quyết</th><th colspan="2" class="g gs">Đã giải quyết</th><th colspan="6" class="g gs" id="thcon">Còn phải giải quyết</th></tr>
-        <tr><th class="gs">Kéo dài</th><th>Tạm đình chỉ</th><th>Cộng</th><th class="gs">Số vụ</th><th>Tỷ lệ</th><th class="gs">Cộng</th><th>Quá hạn cam kết</th><th>Hạn đến 31/12/2026</th><th>Hạn quý 1/2027</th><th>Hạn quý 2/2027</th><th id="thsau" hidden>Hạn sau quý 2/2027</th><th>Chưa cam kết</th></tr>
+        <tr><th rowspan="2">Đơn vị</th><th colspan="3" class="g gs gT">Tổng số vụ phải giải quyết</th><th colspan="2" class="g gs gX">Đã giải quyết</th><th colspan="6" class="g gs gC" id="thcon">Còn phải giải quyết</th></tr>
+        <tr><th class="gs">Kéo dài</th><th>Tạm đình chỉ</th><th class="kT">Cộng</th><th class="gs kX">Số vụ</th><th class="kX">Tỷ lệ</th><th class="gs kC">Cộng</th><th class="sb" style="--sc:var(--bad)">Quá hạn cam kết</th><th class="sb" style="--sc:var(--warn)">Hạn đến 31/12/2026</th><th class="sb" style="--sc:var(--blue)">Hạn quý 1/2027</th><th class="sb" style="--sc:#8e3fb5">Hạn quý 2/2027</th><th id="thsau" class="sb" style="--sc:#00897b" hidden>Hạn sau quý 2/2027</th><th class="sb" style="--sc:var(--grey)">Chưa cam kết</th></tr>
       </thead>
       <tbody id="sumbody"></tbody>
     </table></div>
@@ -227,7 +280,7 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
     $('thsau').hidden=!P.sau;$('thcon').colSpan=P.sau?7:6;
     sum.forEach(r=>{const prov=r.don_vi==='Toàn tỉnh';const i=prov?-1:+r.don_vi.replace(/\D/g,'')-1;const o=prov?P:kv[i];if(!o)return;
       const vals=[r.don_vi,r.keo_dai,r.tam_dinh_chi,r.cong,r.da_xong,pct(+r.da_xong,+r.cong),r.con_lai,o.qh,o.h26,o.q1,o.q2].concat(P.sau?[o.sau]:[],[o.chua]);
-      const tr=el('tr',{className:prov?'tot':''});vals.forEach((v,j)=>tr.append(el('td',{textContent:String(v),className:(j===5||j===6?'pct ':'')+([1,4,6].includes(j)?'gs':'')})));$('sumbody').append(tr);});
+      const tr=el('tr',{className:prov?'tot':''});vals.forEach((v,j)=>tr.append(el('td',{textContent:String(v),className:({3:'kT',4:'kX',5:'kX',6:'kC'}[j]||'')+([1,4,6].includes(j)?' gs':'')+(j>6&&String(v)==='0'?' z':'')})));$('sumbody').append(tr);});
     // cột mốc đợt 1 (số liệu chốt)
     DOT1.map(([n,x,s])=>({n,x,s,tl:Math.round(x/s*100)})).sort((a,b)=>(b.n==='Toàn tỉnh')-(a.n==='Toàn tỉnh')||b.tl-a.tl).forEach(o=>{
       const prov=o.n==='Toàn tỉnh';const bar=el('div',{className:'bar'});const sp=el('span');sp.style.width=o.tl+'%';
