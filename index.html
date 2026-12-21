@@ -34,7 +34,7 @@ h1{font-family:Cambria,"Times New Roman","Noto Serif",serif;font-weight:400;font
 .slist div{font-size:13px;color:var(--muted)}
 .slist b{display:block;font-size:22px;color:var(--fg);font-variant-numeric:tabular-nums}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:6px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:6px 0 10px}
 .hbars .row{display:grid;grid-template-columns:80px 1fr 60px;align-items:center;gap:8px;height:32px;position:relative}
 .hbars .lab{font-size:13px;color:var(--muted)}
 .hbars .bar{display:flex;height:20px;border-radius:5px;overflow:hidden;background:#f0f2f5}
@@ -117,7 +117,6 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <div>
       <div class="prog" id="prog"></div>
       <div class="legend" id="legend"></div>
-      <div class="mini" id="mini"></div>
     </div>
   </section>
 
@@ -131,8 +130,8 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <h2>Bảng tổng hợp tiến độ theo đơn vị</h2>
     <div class="tw"><table class="sum">
       <thead>
-        <tr><th rowspan="2">Đơn vị</th><th colspan="3" class="g gs">Tổng số vụ phải giải quyết</th><th colspan="4" class="g gs">Đã giải quyết</th><th colspan="5" class="g gs">Còn phải giải quyết</th></tr>
-        <tr><th class="gs">Kéo dài</th><th>Tạm đình chỉ</th><th>Cộng</th><th class="gs">Đến mốc 15/12/2026</th><th>Thêm sau mốc</th><th>Cộng</th><th>Tỷ lệ</th><th class="gs">Cộng</th><th>Quá hạn cam kết</th><th>Hạn đến 31/12/2026</th><th>Hạn năm 2027</th><th>Chưa cam kết</th></tr>
+        <tr><th rowspan="2">Đơn vị</th><th colspan="3" class="g gs">Tổng số vụ phải giải quyết</th><th colspan="2" class="g gs">Đã giải quyết</th><th colspan="5" class="g gs">Còn phải giải quyết</th></tr>
+        <tr><th class="gs">Kéo dài</th><th>Tạm đình chỉ</th><th>Cộng</th><th class="gs">Số vụ</th><th>Tỷ lệ</th><th class="gs">Cộng</th><th>Quá hạn cam kết</th><th>Hạn đến 31/12/2026</th><th>Hạn năm 2027</th><th>Chưa cam kết</th></tr>
       </thead>
       <tbody id="sumbody"></tbody>
     </table></div>
@@ -149,7 +148,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <h2>Danh sách vụ án</h2>
     <div class="filters">
       <select id="fkv" aria-label="Khu vực"><option value="">Tất cả khu vực</option></select>
-      <select id="ftt" aria-label="Tình trạng"><option value="">Tình trạng: tất cả</option><option value="con">Còn phải giải quyết</option><option>Quá hạn cam kết</option><option>Hạn đến 31/12/2026</option><option>Hạn năm 2027</option><option>Chưa cam kết</option><option value="xong">Đã giải quyết</option><option value="sau">Giải quyết sau mốc 15/12/2026</option></select>
+      <select id="ftt" aria-label="Tình trạng"><option value="">Tình trạng: tất cả</option><option value="con">Còn phải giải quyết</option><option>Quá hạn cam kết</option><option>Hạn đến 31/12/2026</option><option>Hạn năm 2027</option><option>Chưa cam kết</option><option value="xong">Đã giải quyết</option></select>
       <input id="fq" type="search" placeholder="Tìm theo đương sự, Thẩm phán, số thụ lý…" aria-label="Tìm kiếm">
     </div>
     <div class="count">Đang hiển thị <b id="cnt"></b> vụ</div>
@@ -163,7 +162,6 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <summary>Cách đọc số liệu</summary>
     <ul>
       <li>"Còn phải giải quyết" bằng tổng số vụ phải theo dõi trừ số vụ đã giải quyết xong. Mục tiêu là giải quyết hết số vụ này.</li>
-      <li>Tại mốc 15/12/2026, toàn tỉnh có 282 vụ, đã giải quyết xong 112 vụ, còn 170 vụ. "Thêm sau mốc" bằng số vụ đã xong hiện nay trừ số vụ đã xong chốt tại mốc đó của từng đơn vị.</li>
       <li>Số còn lại được chia theo thời hạn Thẩm phán cam kết: "Quá hạn cam kết" là vụ đã qua hạn cam kết mà chưa giải quyết xong; "Hạn đến 31/12/2026", "Hạn năm 2027" là vụ chưa đến hạn; "Chưa cam kết" là vụ Thẩm phán chưa hẹn thời hạn.</li>
       <li>Số liệu cam kết lấy theo Phụ lục các Kết luận kiểm tra đã được lãnh đạo duyệt; riêng Khu vực 6, Khu vực 7 theo báo cáo tự kiểm tra của đơn vị, Khu vực 1 theo danh sách đơn vị gửi ngày 16/12/2026. Thẩm phán hẹn theo tháng hoặc theo quý thì hạn chót tính là ngày cuối tháng, cuối quý.</li>
       <li>Kết quả cam kết đợt 1 là số liệu đã chốt: 85/133 vụ cam kết giải quyết trước ngày 15/12/2026 đã xong (64%).</li>
@@ -181,15 +179,14 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
   const DROP=/bảng chị nhập|Cần rà soát|Cần xác nhận|Khớp bảng|chưa kiểm chứng|số thụ lý|Trùng số|Theo Phụ lục: cam kết/i;
   const SUMCOLS=['don_vi','keo_dai','tam_dinh_chi','cong','da_xong','con_lai','ck_so_vu','ck_da_xong','ck_con_lai','ck_ty_le','chua_cam_ket'];
   const KVHEAD=['TT','Thẩm phán','Vụ án','Thụ lý','Loại','Cam kết','Thẩm phán hẹn','Hạn chót','Ngày xong','Số bản án','Tình trạng','Ghi chú'];
-  // Số liệu chốt tại mốc 15/12/2026 (không cập nhật)
-  const MOC_XONG=[7,40,17,18,17,4,2,7], MOC_TONG=282, MOC_XONG_TT=112;
+  // Kết quả cam kết đợt 1 (mốc 15/12/2026) – số liệu chốt, không cập nhật
   const DOT1=[['Toàn tỉnh',85,133],['Khu vực 1',6,21],['Khu vực 2',34,41],['Khu vực 3',16,22],['Khu vực 4',9,11],['Khu vực 5',9,12],['Khu vực 6',3,5],['Khu vực 7',2,10],['Khu vực 8',6,11]];
   const $=id=>document.getElementById(id);
   const G=[{k:'Đã giải quyết',c:'var(--ok)',f:'xong'},{k:'Quá hạn cam kết',c:'var(--bad)',f:'qh'},{k:'Hạn đến 31/12/2026',c:'var(--warn)',f:'h26'},{k:'Hạn năm 2027',c:'var(--blue)',f:'h27'},{k:'Chưa cam kết',c:'var(--grey)',f:'chua'}];
   const el=(tag,props,...kids)=>{const e=document.createElement(tag);if(props)Object.assign(e,props);kids.forEach(k=>e.append(k));return e;};
   const pct=(a,b)=>b?(a/b*100).toFixed(1).replace('.',',')+'%':'—';
   const dt=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s||'').trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null;};
-  const MOC=new Date(2026,11,15), END26=new Date(2026,11,31);
+  const END26=new Date(2026,11,31);
   const isDone=r=>(r.tinh_trang||'').indexOf('Đã xong')===0;
   function grp(r){
     if(isDone(r))return 'xong';
@@ -201,25 +198,23 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
     return d<=END26?'h26':'h27';
   }
   const label=f=>G.find(g=>g.f===f).k;
-  const sau=r=>{if(!isDone(r))return false;const d=dt(r.ngay_xong);return !!d&&d>MOC;};
   const tip=$('tip');
   let cases=[];
 
   function render(D){
     const sum=D.tong_hop, T=sum.find(r=>r.don_vi==='Toàn tỉnh');cases=D.vu_an;
-    ['lede','prog','legend','mini','kvbars','sumbody','m1'].forEach(i=>$(i).replaceChildren());
+    ['lede','prog','legend','kvbars','sumbody','m1'].forEach(i=>$(i).replaceChildren());
     $('asof').textContent=D.asof;
     // đếm theo nhóm
     const kv=[];for(let i=1;i<=8;i++)kv.push({n:'Khu vực '+i,tong:0,xong:0,qh:0,h26:0,h27:0,chua:0});
     const P={tong:0,xong:0,qh:0,h26:0,h27:0,chua:0};
     cases.forEach(r=>{const o=kv[+r.kv-1];if(!o)return;const g=grp(r);o.tong++;o[g]++;P.tong++;P[g]++;});
-    const cong=+T.cong, xong=+T.da_xong, con=+T.con_lai, them=xong-MOC_XONG_TT;
+    const cong=+T.cong, xong=+T.da_xong;
     $('conlai').textContent=T.con_lai;$('tong').textContent=T.cong;
-    $('herosub').textContent='Đã giải quyết xong '+xong+' vụ ('+pct(xong,cong)+'). Tại mốc 15/12/2026 còn '+(MOC_TONG-MOC_XONG_TT)+' vụ.';
-    $('lede').append('Toàn tỉnh còn ',el('b',{textContent:T.con_lai}),' vụ án kéo dài, tạm đình chỉ phải giải quyết trong tổng số ',el('b',{textContent:T.cong}),' vụ đang theo dõi; đã giải quyết xong ',el('b',{textContent:T.da_xong}),' vụ, trong đó ',el('b',{textContent:String(them)}),' vụ giải quyết thêm sau mốc 15/12/2026.');
+    $('herosub').textContent='Đã giải quyết xong '+xong+' vụ, đạt '+pct(xong,cong)+' tổng số vụ.';
+    $('lede').append('Toàn tỉnh còn ',el('b',{textContent:T.con_lai}),' vụ án kéo dài, tạm đình chỉ phải giải quyết trong tổng số ',el('b',{textContent:T.cong}),' vụ đang theo dõi; đã giải quyết xong ',el('b',{textContent:T.da_xong}),' vụ (',el('b',{textContent:pct(xong,cong)}),').');
     G.forEach(g=>{const n=P[g.f];if(n){const d=el('div',{textContent:n/P.tong>=.06?String(n):''});d.style.flex=String(n);d.style.background=g.c;d.title=g.k+': '+n;$('prog').append(d);}
       const ld=el('span',{className:'dot'});ld.style.background=g.c;$('legend').append(el('span',{},ld,g.k+': '+n));});
-    [['Quá hạn cam kết, chưa xong',P.qh],['Hạn đến 31/12/2026',P.h26],['Hạn năm 2027',P.h27],['Chưa có cam kết',P.chua],['Giải quyết thêm sau mốc 15/12',them]].forEach(([l,v])=>$('mini').append(el('div',{},el('b',{textContent:String(v)}),l)));
     // theo khu vực
     const mx=Math.max(1,...kv.map(o=>o.tong));
     kv.slice().sort((a,b)=>(b.tong-b.xong)-(a.tong-a.xong)).forEach(o=>{const bar=el('div',{className:'bar'});bar.style.background='transparent';
@@ -230,9 +225,8 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
       row.addEventListener('mouseleave',()=>tip.style.display='none');$('kvbars').append(row);});
     // bảng tổng hợp
     sum.forEach(r=>{const prov=r.don_vi==='Toàn tỉnh';const i=prov?-1:+r.don_vi.replace(/\D/g,'')-1;const o=prov?P:kv[i];if(!o)return;
-      const moc=prov?MOC_XONG_TT:MOC_XONG[i];
-      const vals=[r.don_vi,r.keo_dai,r.tam_dinh_chi,r.cong,moc,(+r.da_xong)-moc,r.da_xong,pct(+r.da_xong,+r.cong),r.con_lai,o.qh,o.h26,o.h27,o.chua];
-      const tr=el('tr',{className:prov?'tot':''});vals.forEach((v,j)=>tr.append(el('td',{textContent:String(v),className:(j===7?'pct ':'')+(j===8?'pct ':'')+([1,4,8].includes(j)?'gs':'')})));$('sumbody').append(tr);});
+      const vals=[r.don_vi,r.keo_dai,r.tam_dinh_chi,r.cong,r.da_xong,pct(+r.da_xong,+r.cong),r.con_lai,o.qh,o.h26,o.h27,o.chua];
+      const tr=el('tr',{className:prov?'tot':''});vals.forEach((v,j)=>tr.append(el('td',{textContent:String(v),className:(j===5||j===6?'pct ':'')+([1,4,6].includes(j)?'gs':'')})));$('sumbody').append(tr);});
     // cột mốc đợt 1 (số liệu chốt)
     DOT1.map(([n,x,s])=>({n,x,s,tl:Math.round(x/s*100)})).sort((a,b)=>(b.n==='Toàn tỉnh')-(a.n==='Toàn tỉnh')||b.tl-a.tl).forEach(o=>{
       const prov=o.n==='Toàn tỉnh';const bar=el('div',{className:'bar'});const sp=el('span');sp.style.width=o.tl+'%';
@@ -245,14 +239,14 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
   const rank={qh:0,h26:1,h27:2,chua:3,xong:4};
   const badge={xong:'done',qh:'late',h26:'soon',h27:'ok',chua:'none'};
-  function match(r,ft){if(!ft)return true;const g=grp(r);if(ft==='con')return g!=='xong';if(ft==='xong')return g==='xong';if(ft==='sau')return sau(r);return label(g)===ft;}
+  function match(r,ft){if(!ft)return true;const g=grp(r);if(ft==='con')return g!=='xong';if(ft==='xong')return g==='xong';return label(g)===ft;}
   function draw(){const fk=$('fkv').value,ft=$('ftt').value,q=norm($('fq').value);
     const rows=cases.filter(r=>(!fk||r.kv===fk)&&match(r,ft)&&(!q||norm([r.tham_phan,r.vu_an,r.thu_ly,r.ket_qua,r.ghi_chu].join(' ')).includes(q)))
       .sort((a,b)=>rank[grp(a)]-rank[grp(b)]||a.kv-b.kv||a.tt-b.tt);
     $('cnt').textContent=rows.length;const tb=$('cbody');tb.replaceChildren();
     if(!rows.length){tb.append(el('tr',{},el('td',{colSpan:9,className:'empty',textContent:'Không có vụ nào phù hợp điều kiện lọc.'})));return;}
     const frag=document.createDocumentFragment();
-    rows.forEach(r=>{const g=grp(r);const txt=g==='xong'?(sau(r)?'Đã xong sau mốc 15/12':'Đã xong'):label(g);
+    rows.forEach(r=>{const g=grp(r);const txt=label(g);
       frag.append(el('tr',{},el('td',{className:'nw',textContent:r.kv}),el('td',{className:'nw',textContent:r.tham_phan}),el('td',{className:'case',textContent:r.vu_an}),el('td',{textContent:r.thu_ly}),el('td',{className:'nw',textContent:r.loai}),el('td',{className:'nw',textContent:r.han_chot||r.hen}),el('td',{},el('span',{className:'badge b-'+badge[g],textContent:txt})),el('td',{className:'m',textContent:[r.ngay_xong,r.ket_qua].filter(Boolean).join(' – ')}),el('td',{className:'m',textContent:r.ghi_chu})));});
     tb.append(frag);}
   ['fkv','ftt'].forEach(id=>$(id).addEventListener('change',draw));$('fq').addEventListener('input',draw);
