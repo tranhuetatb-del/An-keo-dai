@@ -130,8 +130,8 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <h2>Bảng tổng hợp tiến độ theo đơn vị</h2>
     <div class="tw"><table class="sum">
       <thead>
-        <tr><th rowspan="2">Đơn vị</th><th colspan="3" class="g gs">Tổng số vụ phải giải quyết</th><th colspan="2" class="g gs">Đã giải quyết</th><th colspan="5" class="g gs">Còn phải giải quyết</th></tr>
-        <tr><th class="gs">Kéo dài</th><th>Tạm đình chỉ</th><th>Cộng</th><th class="gs">Số vụ</th><th>Tỷ lệ</th><th class="gs">Cộng</th><th>Quá hạn cam kết</th><th>Hạn đến 31/12/2026</th><th>Hạn năm 2027</th><th>Chưa cam kết</th></tr>
+        <tr><th rowspan="2">Đơn vị</th><th colspan="3" class="g gs">Tổng số vụ phải giải quyết</th><th colspan="2" class="g gs">Đã giải quyết</th><th colspan="6" class="g gs" id="thcon">Còn phải giải quyết</th></tr>
+        <tr><th class="gs">Kéo dài</th><th>Tạm đình chỉ</th><th>Cộng</th><th class="gs">Số vụ</th><th>Tỷ lệ</th><th class="gs">Cộng</th><th>Quá hạn cam kết</th><th>Hạn đến 31/12/2026</th><th>Hạn quý 1/2027</th><th>Hạn quý 2/2027</th><th id="thsau" hidden>Hạn sau quý 2/2027</th><th>Chưa cam kết</th></tr>
       </thead>
       <tbody id="sumbody"></tbody>
     </table></div>
@@ -148,7 +148,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <h2>Danh sách vụ án</h2>
     <div class="filters">
       <select id="fkv" aria-label="Khu vực"><option value="">Tất cả khu vực</option></select>
-      <select id="ftt" aria-label="Tình trạng"><option value="">Tình trạng: tất cả</option><option value="con">Còn phải giải quyết</option><option>Quá hạn cam kết</option><option>Hạn đến 31/12/2026</option><option>Hạn năm 2027</option><option>Chưa cam kết</option><option value="xong">Đã giải quyết</option></select>
+      <select id="ftt" aria-label="Tình trạng"><option value="">Tình trạng: tất cả</option><option value="con">Còn phải giải quyết</option><option>Quá hạn cam kết</option><option>Hạn đến 31/12/2026</option><option>Hạn quý 1/2027</option><option>Hạn quý 2/2027</option><option>Chưa cam kết</option><option value="xong">Đã giải quyết</option></select>
       <input id="fq" type="search" placeholder="Tìm theo đương sự, Thẩm phán, số thụ lý…" aria-label="Tìm kiếm">
     </div>
     <div class="count">Đang hiển thị <b id="cnt"></b> vụ</div>
@@ -162,7 +162,7 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
     <summary>Cách đọc số liệu</summary>
     <ul>
       <li>"Còn phải giải quyết" bằng tổng số vụ phải theo dõi trừ số vụ đã giải quyết xong. Mục tiêu là giải quyết hết số vụ này.</li>
-      <li>Số còn lại được chia theo thời hạn Thẩm phán cam kết: "Quá hạn cam kết" là vụ đã qua hạn cam kết mà chưa giải quyết xong; "Hạn đến 31/12/2026", "Hạn năm 2027" là vụ chưa đến hạn; "Chưa cam kết" là vụ Thẩm phán chưa hẹn thời hạn.</li>
+      <li>Số còn lại được chia theo thời hạn Thẩm phán cam kết: "Quá hạn cam kết" là vụ đã qua hạn cam kết mà chưa giải quyết xong; "Hạn đến 31/12/2026", "Hạn quý 1/2027" (đến 31/3/2027), "Hạn quý 2/2027" (đến 30/6/2027) là vụ chưa đến hạn; "Chưa cam kết" là vụ Thẩm phán chưa hẹn thời hạn.</li>
       <li>Số liệu cam kết lấy theo Phụ lục các Kết luận kiểm tra đã được lãnh đạo duyệt; riêng Khu vực 6, Khu vực 7 theo báo cáo tự kiểm tra của đơn vị, Khu vực 1 theo danh sách đơn vị gửi ngày 16/12/2026. Thẩm phán hẹn theo tháng hoặc theo quý thì hạn chót tính là ngày cuối tháng, cuối quý.</li>
       <li>Kết quả cam kết đợt 1 là số liệu đã chốt: 85/133 vụ cam kết giải quyết trước ngày 15/12/2026 đã xong (64%).</li>
     </ul>
@@ -182,11 +182,11 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
   // Kết quả cam kết đợt 1 (mốc 15/12/2026) – số liệu chốt, không cập nhật
   const DOT1=[['Toàn tỉnh',85,133],['Khu vực 1',6,21],['Khu vực 2',34,41],['Khu vực 3',16,22],['Khu vực 4',9,11],['Khu vực 5',9,12],['Khu vực 6',3,5],['Khu vực 7',2,10],['Khu vực 8',6,11]];
   const $=id=>document.getElementById(id);
-  const G=[{k:'Đã giải quyết',c:'var(--ok)',f:'xong'},{k:'Quá hạn cam kết',c:'var(--bad)',f:'qh'},{k:'Hạn đến 31/12/2026',c:'var(--warn)',f:'h26'},{k:'Hạn năm 2027',c:'var(--blue)',f:'h27'},{k:'Chưa cam kết',c:'var(--grey)',f:'chua'}];
+  const G=[{k:'Đã giải quyết',c:'var(--ok)',f:'xong'},{k:'Quá hạn cam kết',c:'var(--bad)',f:'qh'},{k:'Hạn đến 31/12/2026',c:'var(--warn)',f:'h26'},{k:'Hạn quý 1/2027',c:'var(--blue)',f:'q1'},{k:'Hạn quý 2/2027',c:'#7fa8ee',f:'q2'},{k:'Hạn sau quý 2/2027',c:'#a78bd4',f:'sau'},{k:'Chưa cam kết',c:'var(--grey)',f:'chua'}];
   const el=(tag,props,...kids)=>{const e=document.createElement(tag);if(props)Object.assign(e,props);kids.forEach(k=>e.append(k));return e;};
   const pct=(a,b)=>b?(a/b*100).toFixed(1).replace('.',',')+'%':'—';
   const dt=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s||'').trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null;};
-  const END26=new Date(2026,11,31);
+  const END26=new Date(2026,11,31), END_Q1=new Date(2027,2,31), END_Q2=new Date(2027,5,30);
   const isDone=r=>(r.tinh_trang||'').indexOf('Đã xong')===0;
   function grp(r){
     if(isDone(r))return 'xong';
@@ -195,7 +195,7 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
     if(t==='Chưa cam kết')return 'chua';
     const d=dt(r.han_chot);
     if(!d)return 'chua';
-    return d<=END26?'h26':'h27';
+    return d<=END26?'h26':d<=END_Q1?'q1':d<=END_Q2?'q2':'sau';
   }
   const label=f=>G.find(g=>g.f===f).k;
   const tip=$('tip');
@@ -206,15 +206,15 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
     ['lede','prog','legend','kvbars','sumbody','m1'].forEach(i=>$(i).replaceChildren());
     $('asof').textContent=D.asof;
     // đếm theo nhóm
-    const kv=[];for(let i=1;i<=8;i++)kv.push({n:'Khu vực '+i,tong:0,xong:0,qh:0,h26:0,h27:0,chua:0});
-    const P={tong:0,xong:0,qh:0,h26:0,h27:0,chua:0};
+    const kv=[];for(let i=1;i<=8;i++)kv.push({n:'Khu vực '+i,tong:0,xong:0,qh:0,h26:0,q1:0,q2:0,sau:0,chua:0});
+    const P={tong:0,xong:0,qh:0,h26:0,q1:0,q2:0,sau:0,chua:0};
     cases.forEach(r=>{const o=kv[+r.kv-1];if(!o)return;const g=grp(r);o.tong++;o[g]++;P.tong++;P[g]++;});
     const cong=+T.cong, xong=+T.da_xong;
     $('conlai').textContent=T.con_lai;$('tong').textContent=T.cong;
     $('herosub').textContent='Đã giải quyết xong '+xong+' vụ, đạt '+pct(xong,cong)+' tổng số vụ.';
     $('lede').append('Toàn tỉnh còn ',el('b',{textContent:T.con_lai}),' vụ án kéo dài, tạm đình chỉ phải giải quyết trong tổng số ',el('b',{textContent:T.cong}),' vụ đang theo dõi; đã giải quyết xong ',el('b',{textContent:T.da_xong}),' vụ (',el('b',{textContent:pct(xong,cong)}),').');
     G.forEach(g=>{const n=P[g.f];if(n){const d=el('div',{textContent:n/P.tong>=.06?String(n):''});d.style.flex=String(n);d.style.background=g.c;d.title=g.k+': '+n;$('prog').append(d);}
-      const ld=el('span',{className:'dot'});ld.style.background=g.c;$('legend').append(el('span',{},ld,g.k+': '+n));});
+      if(n||g.f!=='sau'){const ld=el('span',{className:'dot'});ld.style.background=g.c;$('legend').append(el('span',{},ld,g.k+': '+n));}});
     // theo khu vực
     const mx=Math.max(1,...kv.map(o=>o.tong));
     kv.slice().sort((a,b)=>(b.tong-b.xong)-(a.tong-a.xong)).forEach(o=>{const bar=el('div',{className:'bar'});bar.style.background='transparent';
@@ -224,8 +224,9 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
       row.addEventListener('mousemove',ev=>{tip.replaceChildren(el('b',{textContent:o.n+': còn '+(o.tong-o.xong)+'/'+o.tong+' vụ'}),...G.map(g=>el('div',{textContent:g.k+': '+o[g.f]})));tip.style.display='block';tip.style.left=Math.min(ev.clientX+14,innerWidth-220)+'px';tip.style.top=(ev.clientY+14)+'px';});
       row.addEventListener('mouseleave',()=>tip.style.display='none');$('kvbars').append(row);});
     // bảng tổng hợp
+    $('thsau').hidden=!P.sau;$('thcon').colSpan=P.sau?7:6;
     sum.forEach(r=>{const prov=r.don_vi==='Toàn tỉnh';const i=prov?-1:+r.don_vi.replace(/\D/g,'')-1;const o=prov?P:kv[i];if(!o)return;
-      const vals=[r.don_vi,r.keo_dai,r.tam_dinh_chi,r.cong,r.da_xong,pct(+r.da_xong,+r.cong),r.con_lai,o.qh,o.h26,o.h27,o.chua];
+      const vals=[r.don_vi,r.keo_dai,r.tam_dinh_chi,r.cong,r.da_xong,pct(+r.da_xong,+r.cong),r.con_lai,o.qh,o.h26,o.q1,o.q2].concat(P.sau?[o.sau]:[],[o.chua]);
       const tr=el('tr',{className:prov?'tot':''});vals.forEach((v,j)=>tr.append(el('td',{textContent:String(v),className:(j===5||j===6?'pct ':'')+([1,4,6].includes(j)?'gs':'')})));$('sumbody').append(tr);});
     // cột mốc đợt 1 (số liệu chốt)
     DOT1.map(([n,x,s])=>({n,x,s,tl:Math.round(x/s*100)})).sort((a,b)=>(b.n==='Toàn tỉnh')-(a.n==='Toàn tỉnh')||b.tl-a.tl).forEach(o=>{
@@ -237,8 +238,8 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
 
   for(let i=1;i<=8;i++)$('fkv').append(el('option',{value:String(i),textContent:'Khu vực '+i}));
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-  const rank={qh:0,h26:1,h27:2,chua:3,xong:4};
-  const badge={xong:'done',qh:'late',h26:'soon',h27:'ok',chua:'none'};
+  const rank={qh:0,h26:1,q1:2,q2:3,sau:4,chua:5,xong:6};
+  const badge={xong:'done',qh:'late',h26:'soon',q1:'ok',q2:'ok',sau:'ok',chua:'none'};
   function match(r,ft){if(!ft)return true;const g=grp(r);if(ft==='con')return g!=='xong';if(ft==='xong')return g==='xong';return label(g)===ft;}
   function draw(){const fk=$('fkv').value,ft=$('ftt').value,q=norm($('fq').value);
     const rows=cases.filter(r=>(!fk||r.kv===fk)&&match(r,ft)&&(!q||norm([r.tham_phan,r.vu_an,r.thu_ly,r.ket_qua,r.ghi_chu].join(' ')).includes(q)))
