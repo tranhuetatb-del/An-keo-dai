@@ -121,20 +121,13 @@ table.sum tr.tot td.kC{background:#f9dcd9;font-size:18px}
 
 /* Bảng tổng hợp: tông nâu cà phê, điểm nhấn Giáng sinh */
 .xmas{--cf:#5b3a29;--cf2:#7b5139;--cream:#fbf5ec;--tan:#efe2cf;--pine:#1f6b45;--berry:#a8262c;--gold:#c9a24a;
-  position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf3 0%,var(--cream) 100%);border:1px solid #e3d3bd;padding-top:34px;
+  position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf3 0%,var(--cream) 100%);border:1px solid #e3d3bd;padding-top:22px;
   background-image:radial-gradient(circle at 8% 14%,rgba(201,162,74,.10) 0 2px,transparent 3px),radial-gradient(circle at 92% 10%,rgba(201,162,74,.12) 0 2px,transparent 3px),radial-gradient(circle at 70% 96%,rgba(201,162,74,.10) 0 2px,transparent 3px),linear-gradient(180deg,#fffaf3 0%,var(--cream) 100%)}
 .xmas::before{content:"❄";position:absolute;color:var(--gold);opacity:.18;font-size:64px;line-height:1;pointer-events:none}
 .xmas::before{top:20px;right:22px}
 .xmas h2{font-family:Cambria,"Times New Roman","Noto Serif",serif;font-weight:700;font-size:23px;color:var(--cf);text-align:center;margin:0 0 14px;letter-spacing:.01em}
 .xmas h2 .orn{color:var(--gold);font-size:16px;vertical-align:3px}
-.garland{position:absolute;left:0;right:0;top:0;height:16px;
-  background:radial-gradient(circle at 12px 6px,var(--berry) 0 4px,transparent 5px) 0 0/72px 16px repeat-x,
-             radial-gradient(circle at 36px 9px,var(--gold) 0 3.5px,transparent 4.5px) 0 0/72px 16px repeat-x,
-             radial-gradient(circle at 60px 6px,var(--pine) 0 4px,transparent 5px) 0 0/72px 16px repeat-x,
-             linear-gradient(var(--cf2),var(--cf2)) 0 2px/100% 2px no-repeat}
-@media (prefers-reduced-motion:no-preference){.garland{animation:twinkle 2.4s ease-in-out infinite alternate}}
-@keyframes twinkle{from{filter:brightness(.9) saturate(.9)}to{filter:brightness(1.25) saturate(1.2) drop-shadow(0 0 3px rgba(201,162,74,.7))}}
-.xmas table.sum{border:2px solid var(--cf) !important;background:#fffdf9;box-shadow:0 4px 16px rgba(91,58,41,.12);border-radius:2px}
+ .xmas table.sum{border:2px solid var(--cf) !important;background:#fffdf9;box-shadow:0 4px 16px rgba(91,58,41,.12);border-radius:2px}
 .xmas table.sum th,.xmas table.sum td{border:1px solid #d8c4ab}
 .xmas table.sum .gs,.xmas table.sum th.gs{border-left:2px solid var(--cf)}
 .xmas table.sum thead th{background:var(--tan);color:var(--cf)}
@@ -187,7 +180,6 @@ table.sum tr.tot td.kC{background:#f9dcd9;font-size:18px}
   </section>
 
   <section class="card xmas">
-    <div class="garland" aria-hidden="true"></div>
     <h2><span class="orn" aria-hidden="true">✦</span> Bảng tổng hợp tiến độ theo đơn vị <span class="orn" aria-hidden="true">✦</span></h2>
     <div class="tw"><table class="sum">
       <thead>
