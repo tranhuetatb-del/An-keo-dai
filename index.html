@@ -210,7 +210,7 @@ body{background-color:#e6f4e7;background-image:url("data:image/svg+xml;utf8,%3Cs
     </div>
     <div class="count">Đang hiển thị <b id="cnt"></b> vụ</div>
     <div class="cases"><table>
-      <thead><tr><th>KV</th><th>Thẩm phán</th><th>Vụ án (đương sự, quan hệ tranh chấp)</th><th>Thụ lý</th><th>Loại</th><th>Hạn cam kết</th><th>Tình trạng</th><th>Gửi án/QĐ</th><th>Kết quả</th><th>Ghi chú</th></tr></thead>
+      <thead><tr><th>KV</th><th>Thẩm phán</th><th>Vụ án (đương sự, quan hệ tranh chấp)</th><th>Thụ lý</th><th>Loại</th><th>Hạn cam kết</th><th>Tình trạng</th><th>Kết quả</th><th>Ghi chú</th><th>Gửi án/QĐ</th></tr></thead>
       <tbody id="cbody"></tbody>
     </table></div>
   </section>
@@ -305,7 +305,7 @@ const SNAPSHOT = {"asof": "21/12/2026", "tong_hop": [{"don_vi": "Khu vực 1", "
     if(!rows.length){tb.append(el('tr',{},el('td',{colSpan:10,className:'empty',textContent:'Không có vụ nào phù hợp điều kiện lọc.'})));return;}
     const frag=document.createDocumentFragment();
     rows.forEach(r=>{const g=grp(r);const txt=label(g);
-      frag.append(el('tr',{},el('td',{className:'nw',textContent:r.kv}),el('td',{className:'nw',textContent:r.tham_phan}),el('td',{className:'case',textContent:r.vu_an}),el('td',{textContent:r.thu_ly}),el('td',{className:'nw',textContent:r.loai}),el('td',{className:'nw',textContent:r.han_chot||r.hen}),el('td',{},el('span',{className:'badge b-'+badge[g],textContent:txt})),el('td',{className:'nw'},r.gui_an?el('span',{className:'badge '+(/^Đã gửi/.test(r.gui_an)?'b-done':'b-late'),textContent:r.gui_an}):''),el('td',{className:'m',textContent:[r.ngay_xong,r.ket_qua].filter(Boolean).join(' – ')}),el('td',{className:'m',textContent:r.ghi_chu})));});
+      frag.append(el('tr',{},el('td',{className:'nw',textContent:r.kv}),el('td',{className:'nw',textContent:r.tham_phan}),el('td',{className:'case',textContent:r.vu_an}),el('td',{textContent:r.thu_ly}),el('td',{className:'nw',textContent:r.loai}),el('td',{className:'nw',textContent:r.han_chot||r.hen}),el('td',{},el('span',{className:'badge b-'+badge[g],textContent:txt})),el('td',{className:'m',textContent:[r.ngay_xong,r.ket_qua].filter(Boolean).join(' – ')}),el('td',{className:'m',textContent:r.ghi_chu}),el('td',{className:'nw'},r.gui_an?el('span',{className:'badge '+(/^Đã gửi/.test(r.gui_an)?'b-done':'b-late'),textContent:r.gui_an}):'')));});
     tb.append(frag);}
   ['fkv','ftt'].forEach(id=>$(id).addEventListener('change',draw));$('fq').addEventListener('input',draw);
 
